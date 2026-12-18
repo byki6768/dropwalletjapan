@@ -28,10 +28,39 @@ export function AiLoadingScreen() {
     }, 8000);
 
     const run = async () => {
-      // Brief shimmer so S04 feels intentional even on mock path.
-      await new Promise((resolve) => window.setTimeout(resolve, 900));
+      await new Promise((resolve) => window.setTimeout(resolve, 600));
       if (cancelled) return;
 
+      const category =
+        selectedCategory && selectedCategory !== "lucky_drop"
+          ? selectedCategory
+          : null;
+
+      try {
+        const res = await fetch("/api/quest", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category,
+            areaCode: tokyoAreaCode,
+            hype: hypeEnergy,
+            lang: "ja",
+          }),
+        });
+        const json = (await res.json()) as {
+          ok?: boolean;
+          drops?: ReturnType<typeof filterMockDrops>;
+        };
+        if (!cancelled && json.ok && json.drops?.length) {
+          setDeckDrops(json.drops);
+          setScreen("swipeDeck");
+          return;
+        }
+      } catch {
+        /* mock fallback below */
+      }
+
+      if (cancelled) return;
       const drops = filterMockDrops({
         category: selectedCategory,
         hypeEnergy,

@@ -56,3 +56,5 @@ scripts/.unsplash_harvest_state.json
 bots/dropwallet-bot/.venv/
 **/__pycache__/
 *.pyc
+
+.env*

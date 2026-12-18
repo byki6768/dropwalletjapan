@@ -1,0 +1,56 @@
+name: DropWallet hot crawler
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: dropwallet-hot-crawler
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    # Polite pacing (>=60s gaps) means a run can legitimately take a while.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check required secrets
+        id: secrets
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::Missing Actions secrets NEXT_PUBLIC_SUPABASE_URL and/or SUPABASE_SERVICE_ROLE_KEY - crawler skipped."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install deps
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: bots/dropwallet-bot
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run hot crawler
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: bots/dropwallet-bot
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # Universal <=10 req/s ceiling; >=60s gaps; tiny batches
+          DROPWALLET_MAX_REQ_PER_SEC: "10"
+          DROPWALLET_GLOBAL_INTERVAL_SEC: "60"
+          DROPWALLET_HOST_DELAY_SEC: "60"
+          DROPWALLET_HOST_JITTER_SEC: "90"
+          DROPWALLET_CRAWL_MAX_SOURCES: "2"
+          DROPWALLET_CRAWL_MAX_LINKS: "6"
+          DROPWALLET_CRAWL_MAX_NEW_DROPS: "4"
+          DROPWALLET_MAX_FAIL_RETRIES_DAY: "6"
+          DROPWALLET_MIN_FAIL_RETRY_HOURS: "1"
+        run: python hot_crawler.py
