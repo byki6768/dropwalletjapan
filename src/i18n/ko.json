@@ -144,9 +144,9 @@
   },
   "swipe": {
     "title": "드롭 매칭",
-    "subtitle": "오른쪽 COP, 왼쪽 SKIP",
+    "subtitle": "오른쪽 찜하기, 왼쪽 SKIP",
     "skip": "SKIP",
-    "cop": "COP!",
+    "cop": "찜하기 !",
     "inspect": "상세·지도",
     "copped": "드롭 백에 추가됨",
     "deckComplete": "덱 완료 — 로비로",

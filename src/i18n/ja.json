@@ -144,9 +144,9 @@
   },
   "swipe": {
     "title": "ドロップマッチ",
-    "subtitle": "右スワイプでCOP、左でSKIP",
+    "subtitle": "右スワイプでキープ、左でSKIP",
     "skip": "SKIP",
-    "cop": "COP!",
+    "cop": "キープ !",
     "inspect": "詳細と地図",
     "copped": "ドロップバッグに追加",
     "deckComplete": "デッキ完了 — ロビーへ",

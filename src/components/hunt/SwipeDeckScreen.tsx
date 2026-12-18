@@ -104,7 +104,7 @@ function SwipeCard({
         className="pointer-events-none absolute right-5 top-5 rounded-lg border-2 border-cyber-mint px-3 py-1 text-sm font-bold text-emerald-600"
         style={{ opacity: copOpacity }}
       >
-        COP!
+        {t("swipe.cop")}
       </motion.div>
 
       <div className="flex flex-wrap gap-2">

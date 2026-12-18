@@ -146,7 +146,7 @@
     "title": "Drop match",
     "subtitle": "Swipe right to COP, left to SKIP",
     "skip": "SKIP",
-    "cop": "COP!",
+    "cop": "COP !",
     "inspect": "Inspect & Map",
     "copped": "Added to Drop Bag",
     "deckComplete": "Deck complete — back to lobby",
