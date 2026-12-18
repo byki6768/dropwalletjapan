@@ -35,6 +35,7 @@ export type ScreenId =
   | "myInfo"
   | "myPage"
   | "collectorPassport"
+  | "dropBag"
   | "badges"
   | "systemStatus"
   | "animationLab";
@@ -123,6 +124,7 @@ export interface AppState {
   level: number;
   badges: string[];
   savedDrops: string[];
+  bagDrops: MockDrop[];
   routeCandidates: number;
   reorderCount: number;
   menuTapCount: number;
@@ -172,7 +174,7 @@ export interface AppState {
   setTripRange: (start: string | null, end: string | null) => void;
   setDeckDrops: (drops: MockDrop[]) => void;
   setSelectedDropId: (id: string | null) => void;
-  addSavedDrop: (id: string) => void;
+  addSavedDrop: (drop: MockDrop) => void;
   removeSavedDrop: (id: string) => void;
   setRouteCandidates: (count: number) => void;
   addPassportEntry: (entry: PassportEntry) => void;
@@ -226,6 +228,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   level: 1,
   badges: [],
   savedDrops: [],
+  bagDrops: [],
   routeCandidates: 0,
   reorderCount: 0,
   menuTapCount: 0,
@@ -355,15 +358,21 @@ export const useAppStore = create<AppState>((set, get) => ({
   setDeckDrops: (drops) => set({ deckDrops: drops }),
   setSelectedDropId: (id) => set({ selectedDropId: id }),
 
-  addSavedDrop: (id) =>
+  addSavedDrop: (drop) =>
     set((s) =>
-      s.savedDrops.includes(id)
+      s.savedDrops.includes(drop.id)
         ? s
-        : { savedDrops: [...s.savedDrops, id] },
+        : {
+            savedDrops: [...s.savedDrops, drop.id],
+            bagDrops: [drop, ...s.bagDrops],
+          },
     ),
 
   removeSavedDrop: (id) =>
-    set((s) => ({ savedDrops: s.savedDrops.filter((d) => d !== id) })),
+    set((s) => ({
+      savedDrops: s.savedDrops.filter((d) => d !== id),
+      bagDrops: s.bagDrops.filter((d) => d.id !== id),
+    })),
 
   setRouteCandidates: (count) =>
     set({ routeCandidates: Math.min(5, Math.max(0, count)) }),

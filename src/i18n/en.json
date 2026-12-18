@@ -17,6 +17,14 @@
     "resetOrder": "Reset card order",
     "dropBag": "Drop Bag"
   },
+  "dropBag": {
+    "title": "Drop Bag",
+    "subtitle": "Drops you COP'd — open or remove anytime.",
+    "empty": "No COP'd drops yet. Swipe right on the deck to save.",
+    "huntCta": "Back to lobby",
+    "open": "Open dossier",
+    "remove": "Remove"
+  },
   "intro": {
     "soundOn": "Sound on",
     "soundOff": "Sound off",

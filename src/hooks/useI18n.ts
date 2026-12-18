@@ -23,11 +23,11 @@ function getByPath(obj: unknown, path: string): string {
   return typeof current === "string" ? current : path;
 }
 
-/** Next language label shown on the HUD pill (ja screen → En, …). */
+/** Next language label on the HUD pill: ja→En, en→Ko, ko→Ja. */
 export function nextLangLabel(lang: Lang): string {
   if (lang === "ja") return "En";
-  if (lang === "en") return "한";
-  return "日";
+  if (lang === "en") return "Ko";
+  return "Ja";
 }
 
 export function useI18n() {

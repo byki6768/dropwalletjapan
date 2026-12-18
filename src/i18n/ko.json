@@ -17,6 +17,14 @@
     "resetOrder": "카드 순서 초기화",
     "dropBag": "드롭 백"
   },
+  "dropBag": {
+    "title": "드롭 백",
+    "subtitle": "찜해 둔 드롭 — 언제든 열거나 삭제하세요.",
+    "empty": "아직 찜한 드롭이 없습니다. 덱에서 오른쪽으로 스와이프하세요.",
+    "huntCta": "로비로 돌아가기",
+    "open": "상세 열기",
+    "remove": "삭제"
+  },
   "intro": {
     "soundOn": "사운드 켜기",
     "soundOff": "사운드 끄기",

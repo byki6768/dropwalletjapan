@@ -13,6 +13,7 @@ import { LogoutModal } from "@/components/hud/LogoutModal";
 import { MemberLockModal } from "@/components/hud/MemberLockModal";
 import { TopHud } from "@/components/hud/TopHud";
 import { AiLoadingScreen } from "@/components/hunt/AiLoadingScreen";
+import { DropBagScreen } from "@/components/hunt/DropBagScreen";
 import { DropDossierScreen } from "@/components/hunt/DropDossierScreen";
 import { HunterFlipScreen } from "@/components/hunt/HunterFlipScreen";
 import { HypeDialScreen } from "@/components/hunt/HypeDialScreen";
@@ -113,6 +114,9 @@ function AppShellMain({
       break;
     case "collectorPassport":
       main = <CollectorPassportScreen />;
+      break;
+    case "dropBag":
+      main = <DropBagScreen />;
       break;
     case "badges":
       main = <BadgesScreen />;

@@ -7,8 +7,8 @@ import { useI18n } from "@/hooks/useI18n";
 import { arcadeSpring } from "@/lib/motion/presets";
 import { useAppStore } from "@/store/useAppStore";
 
-/** Show the *next* language to switch into (ja→En, en→한, ko→日). */
-const LANG_NEXT_LABEL = { ja: "En", en: "한", ko: "日" } as const;
+/** Show the *next* language to switch into (ja→En, en→Ko, ko→Ja). */
+const LANG_NEXT_LABEL = { ja: "En", en: "Ko", ko: "Ja" } as const;
 
 export function TopHud() {
   const { t, lang, cycleLang } = useI18n();
@@ -17,6 +17,7 @@ export function TopHud() {
   const level = useAppStore((s) => s.level);
   const nickname = useAppStore((s) => s.user.nickname);
   const savedDrops = useAppStore((s) => s.savedDrops);
+  const setScreen = useAppStore((s) => s.setScreen);
   const setLogoutOpen = useAppStore((s) => s.setLogoutOpen);
   const [displayXp, setDisplayXp] = useState(xp);
 
@@ -80,9 +81,12 @@ export function TopHud() {
       </div>
 
       <div className="relative shrink-0">
-        <div
-          className="inline-flex min-h-11 max-w-[7.5rem] items-center gap-1 truncate rounded-full border border-black/5 bg-white px-2.5 text-xs font-semibold text-primary-ink sm:max-w-none sm:px-3"
+        <button
+          type="button"
+          className="inline-flex min-h-11 max-w-[7.5rem] items-center gap-1 truncate rounded-full border border-black/5 bg-white px-2.5 text-xs font-semibold text-primary-ink shadow-[0_10px_28px_rgba(15,23,42,0.06)] sm:max-w-none sm:px-3"
           data-testid="drop-bag"
+          aria-label={t("nav.dropBag")}
+          onClick={() => setScreen("dropBag")}
         >
           <span className="truncate">{t("nav.dropBag")}</span>
           <AnimatePresence mode="popLayout">
@@ -96,7 +100,7 @@ export function TopHud() {
               {savedDrops.length}
             </motion.span>
           </AnimatePresence>
-        </div>
+        </button>
       </div>
 
       <button

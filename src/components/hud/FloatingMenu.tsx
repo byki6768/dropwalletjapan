@@ -11,6 +11,7 @@ import {
   Lock,
   Menu,
   RotateCcw,
+  ShoppingBag,
   Ticket,
   UserRound,
   X,
@@ -90,7 +91,7 @@ function defaultPos(side: Side): Pos {
 }
 
 export function FloatingMenu() {
-  const { t, cycleLang } = useI18n();
+  const { t, cycleLang, nextLabel } = useI18n();
   const screen = useAppStore((s) => s.screen);
   const layoutMode = useAppStore((s) => s.layoutMode);
   const setLayoutMode = useAppStore((s) => s.setLayoutMode);
@@ -253,7 +254,7 @@ export function FloatingMenu() {
     },
     {
       key: "lang",
-      label: t("nav.language"),
+      label: `${t("nav.language")}: ${nextLabel}`,
       icon: <Languages size={16} aria-hidden className="pointer-events-none" />,
       onClick: () => cycleLang(),
     },
@@ -262,6 +263,12 @@ export function FloatingMenu() {
       label: `${t("nav.layout")}: ${t(`layout.${layoutMode}`)}`,
       icon: <LayoutTemplate size={16} aria-hidden className="pointer-events-none" />,
       onClick: cycleLayout,
+    },
+    {
+      key: "dropBag",
+      label: t("nav.dropBag"),
+      icon: <ShoppingBag size={16} aria-hidden className="pointer-events-none" />,
+      onClick: () => go("dropBag"),
     },
     {
       key: "passport",

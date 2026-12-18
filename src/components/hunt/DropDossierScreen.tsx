@@ -15,6 +15,7 @@ export function DropDossierScreen() {
   const { t, lang } = useI18n();
   const selectedDropId = useAppStore((s) => s.selectedDropId);
   const deckDrops = useAppStore((s) => s.deckDrops);
+  const bagDropsStore = useAppStore((s) => s.bagDrops);
   const savedDrops = useAppStore((s) => s.savedDrops);
   const soldOutReports = useAppStore((s) => s.soldOutReports);
   const reportSoldOut = useAppStore((s) => s.reportSoldOut);
@@ -29,6 +30,7 @@ export function DropDossierScreen() {
 
   const drop =
     deckDrops.find((d) => d.id === selectedDropId) ??
+    bagDropsStore.find((d) => d.id === selectedDropId) ??
     MOCK_DROPS.find((d) => d.id === selectedDropId) ??
     MOCK_DROPS[0];
 
@@ -78,10 +80,13 @@ export function DropDossierScreen() {
   }, [drop.entryMethod, lang]);
 
   const bagDrops = useMemo(() => {
-    const fromBag = MOCK_DROPS.filter((d) => savedDrops.includes(d.id));
+    const fromBag =
+      bagDropsStore.length > 0
+        ? bagDropsStore
+        : MOCK_DROPS.filter((d) => savedDrops.includes(d.id));
     const merged = [drop, ...fromBag.filter((d) => d.id !== drop.id)];
     return merged.slice(0, 5);
-  }, [drop, savedDrops]);
+  }, [drop, bagDropsStore, savedDrops]);
 
   const pins = bagDrops.map((d) => ({
     id: d.id,

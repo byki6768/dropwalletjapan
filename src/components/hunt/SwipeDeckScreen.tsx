@@ -223,7 +223,7 @@ export function SwipeDeckScreen() {
         drop={current}
         onSkip={advance}
         onCop={() => {
-          addSavedDrop(current.id);
+          addSavedDrop(current);
           showToast(t("swipe.copped"));
           advance();
         }}
