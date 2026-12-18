@@ -1,0 +1,24 @@
+{
+  "name": "DropWallet Japan",
+  "short_name": "DropWallet",
+  "description": "Hunt Tokyo pop-ups, limited drops, character collabs, and konbini exclusives.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FF5E6C",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "/icons/icon-source.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-source.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

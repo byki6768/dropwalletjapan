@@ -1,0 +1,266 @@
+{
+  "app": {
+    "name": "DropWallet Japan",
+    "tagline": "도쿄 팝업과 한정 드롭을 실시간으로 헌팅하세요."
+  },
+  "nav": {
+    "lobby": "로비",
+    "myInfo": "마이 정보",
+    "myPage": "마이 페이지",
+    "collectorPassport": "컬렉터 여권",
+    "badges": "배지",
+    "systemStatus": "시스템 상태",
+    "animationLab": "애니메이션 랩",
+    "logout": "로그아웃",
+    "language": "언어",
+    "layout": "레이아웃",
+    "resetOrder": "카드 순서 초기화",
+    "dropBag": "드롭 백"
+  },
+  "intro": {
+    "soundOn": "사운드 켜기",
+    "soundOff": "사운드 끄기",
+    "fallbackTitle": "DropWallet Japan"
+  },
+  "auth": {
+    "login": "로그인",
+    "signup": "회원가입",
+    "guest": "게스트로 계속",
+    "emailOrPhone": "이메일 / 전화 ID",
+    "password": "비밀번호",
+    "nickname": "닉네임",
+    "continueGoogle": "Google로 계속",
+    "guestNotice": "게스트 계정은 72시간 후 자동 삭제됩니다.",
+    "logoutConfirm": "DropWallet Japan에서 로그아웃할까요?",
+    "logoutConfirmBody": "세션이 지워집니다. 드롭 백은 이 기기에 남습니다.",
+    "returnLobby": "로비로 돌아가기",
+    "memberOnlyTitle": "회원 전용",
+    "memberOnlyBody": "마이 정보는 회원가입 후 이용할 수 있습니다. 게스트는 열 수 없습니다.",
+    "goSignup": "회원가입",
+    "subtitle": "이메일, 전화 ID, Google, 게스트를 지원합니다.",
+    "signIn": "로그인",
+    "createAccount": "계정 만들기",
+    "or": "또는",
+    "togglePassword": "비밀번호 표시 전환",
+    "errorIdentifier": "유효한 이메일 또는 전화 ID를 입력하세요.",
+    "errorPassword": "비밀번호는 6자 이상이어야 합니다.",
+    "errorNickname": "닉네임은 2자 이상이어야 합니다.",
+    "welcomeBack": "환영합니다",
+    "guestReady": "게스트 세션 준비 완료 (72시간)"
+  },
+  "lobby": {
+    "title": "드롭 지갑",
+    "subtitle": "카테고리를 고르거나 오늘의 럭키 드롭을 돌려보세요.",
+    "resetOrder": "순서 초기화",
+    "card01": "오늘의 럭키 드롭",
+    "card02": "도쿄 팝업스토어",
+    "card03": "캐릭터·애니 콜라보",
+    "card04": "스니커즈·스트리트웨어",
+    "card05": "편의점·F&B 한정",
+    "card06": "뷰티·라이프스타일 리미티드",
+    "card07": "무료 전시·자유입장",
+    "tickerLive": "LIVE",
+    "gachaTitle": "럭키 드롭 가챠",
+    "gachaSpinning": "오늘의 타겟을 추첨 중…",
+    "gachaResult": "당첨 카테고리",
+    "gachaContinue": "헌팅 시작",
+    "badgeDropHunter": "Drop Hunter"
+  },
+  "layout": {
+    "auto": "자동",
+    "portrait": "세로",
+    "landscape": "가로",
+    "desktop": "데스크톱"
+  },
+  "hunter": {
+    "title": "헌터 성향",
+    "subtitle": "카드를 탭해 취향을 뒤집으세요.",
+    "offline": "오프라인 팝업",
+    "online": "온라인 / 대리",
+    "openRun": "오픈런·대기 OK",
+    "reservation": "예약·여유",
+    "valueCute": "가성비·잡화",
+    "hypeHighEnd": "한정·하이엔드",
+    "wards23": "도쿄 23구 중심",
+    "suburbs": "교외 포함",
+    "saved": "성향이 저장되었습니다",
+    "continue": "예산 다이얼로",
+    "profiles": {
+      "popups": {
+        "title": "도쿄 팝업 헌터",
+        "subtitle": "시부야·하라주쿠·신주쿠 공략 스타일을 고르세요."
+      },
+      "collabs": {
+        "title": "캐릭터 콜라보 헌터",
+        "subtitle": "산리오·치이카와·지브리 수집 방식을 설정."
+      },
+      "sneakers": {
+        "title": "스니커즈 드롭 헌터",
+        "subtitle": "추첨 대기 vs 여유 예약 — 페이스를 선택."
+      },
+      "konbini": {
+        "title": "편의점·F&B 헌터",
+        "subtitle": "가벼운 간식 vs 여러 점포 디저트 투어."
+      },
+      "beauty": {
+        "title": "뷰티·라이프 헌터",
+        "subtitle": "로프트·백화점 한정 — 가성비 또는 프리미엄."
+      },
+      "free": {
+        "title": "무료 전시 헌터",
+        "subtitle": "23구와 교외 자유입장 범위를 조정."
+      },
+      "lucky": {
+        "title": "럭키 드롭 헌터",
+        "subtitle": "가챠 결과에 맞춰 성향을 튜닝하세요."
+      }
+    }
+  },
+  "hype": {
+    "title": "예산·지름신 에너지",
+    "subtitle": "헌팅 예산과 기간을 설정하세요.",
+    "continue": "AI 스캔 시작",
+    "slider": "하이프 에너지",
+    "hintLow": "¥0–¥2,000 · 자유입장·편의점",
+    "hintMid": "¥2,000–¥15,000 · 콜라보·잡화",
+    "hintHigh": "¥15,000+ · 스니커즈·멀티 투어",
+    "chipAi": "AI 추천",
+    "chipNow": "지금 당장 (LIVE)",
+    "chipWeekend": "이번 주말",
+    "chipTrip": "여행 일정",
+    "chipUpcoming": "예정 (D-7)",
+    "chipEnding": "마감 임박",
+    "tripStart": "여행 시작일",
+    "tripEnd": "여행 종료일",
+    "areaTitle": "도쿄 49개 지역 범위",
+    "areaAll": "전체",
+    "areaWards": "23구",
+    "areaCities": "26시"
+  },
+  "aiLoading": {
+    "title": "도쿄 드롭 스캔 중",
+    "subtitle": "입장 규칙·재고·거리를 매칭하는 중…",
+    "retry": "다시 스캔"
+  },
+  "swipe": {
+    "title": "드롭 매칭",
+    "subtitle": "오른쪽 COP, 왼쪽 SKIP",
+    "skip": "SKIP",
+    "cop": "COP!",
+    "inspect": "상세·지도",
+    "copped": "드롭 백에 추가됨",
+    "deckComplete": "덱 완료 — 로비로",
+    "empty": "매칭된 드롭이 없습니다. 다른 카테고리를 시도하세요."
+  },
+  "dossier": {
+    "title": "드롭 상세",
+    "reportSoldOut": "품절 / 정리권 마감 제보 (+20 XP)",
+    "letsGo": "Let's Go",
+    "tearHint": "티켓을 찢어 방문을 기록하세요",
+    "tearFallback": "찢기 완료 (접근성)",
+    "entryStrategy": "입장 전략",
+    "routeTitle": "AI 팝업 동선 플래너",
+    "routesReady": "동선 후보가 준비되었습니다",
+    "openMultiMaps": "Google Maps 다중 경유지 열기",
+    "reportToast": "+20 XP · 제보 기록됨",
+    "soldOutFlipped": "제보 3건 — SOLD OUT 전환",
+    "tornToast": "티켓 찢기 · +150 XP",
+    "mode": {
+      "ai": "AI 선택",
+      "transit": "대중교통",
+      "walking": "도보",
+      "driving": "자동차"
+    }
+  },
+  "entry": {
+    "raffle": "사전추첨",
+    "fcfs": "선착순",
+    "numberedTicket": "정리권",
+    "booking": "사전예약",
+    "walkIn": "자유입장"
+  },
+  "stock": {
+    "live": "LIVE",
+    "upcoming": "UPCOMING",
+    "lowStock": "LOW STOCK",
+    "soldOut": "SOLD OUT"
+  },
+  "myInfo": {
+    "title": "마이 정보",
+    "passwordGate": "비밀번호 재확인",
+    "gateTitle": "비밀번호 재확인",
+    "gateBody": "금고를 열려면 비밀번호를 다시 입력하세요. 데모는 demo.",
+    "unlock": "마이 정보 열기",
+    "passwordMismatch": "비밀번호가 일치하지 않습니다.",
+    "tabProfile": "개인·응모 프로필",
+    "tabHistory": "브랜드·매장 히스토리",
+    "tabCalendar": "드롭·추첨 캘린더",
+    "personalNotes": "개인 메모",
+    "shoeSize": "신발 사이즈",
+    "apparelSize": "의류 사이즈",
+    "raffleNotes": "일본 추첨 메모",
+    "vaultSaved": "금고가 로컬에 저장되었습니다",
+    "historyEmpty": "아직 탐색 히스토리가 없습니다.",
+    "alarmD1": "1일 전",
+    "alarmH1": "1시간 전",
+    "alarmM10": "10분 전"
+  },
+  "myPage": {
+    "title": "마이 페이지",
+    "registration": "가입 정보",
+    "loginId": "로그인 ID",
+    "changePassword": "비밀번호 변경",
+    "nickname": "닉네임",
+    "saveNickname": "닉네임 저장",
+    "nicknameSaved": "닉네임이 업데이트되었습니다",
+    "unmaskId": "ID 전체 보기",
+    "maskId": "ID 가리기",
+    "newPassword": "새 비밀번호",
+    "confirmPassword": "비밀번호 확인",
+    "updatePassword": "비밀번호 변경",
+    "passwordInvalid": "비밀번호는 일치해야 하며 6자 이상입니다.",
+    "passwordUpdated": "비밀번호가 업데이트되었습니다 (로컬)"
+  },
+  "passport": {
+    "title": "컬렉터 여권",
+    "empty": "아직 티켓이 없습니다. 드롭을 COP하고 찢어 주세요."
+  },
+  "badges": {
+    "title": "배지",
+    "deckCurator": "Deck Curator",
+    "secretScout": "Secret Scout",
+    "dropHunter": "Drop Hunter",
+    "tokyoCollector": "Tokyo Collector"
+  },
+  "system": {
+    "title": "시스템 상태",
+    "freshness": "크롤 신선도",
+    "http304": "HTTP 304 절약",
+    "soldOutDetect": "품절 감지"
+  },
+  "lab": {
+    "title": "애니메이션 랩",
+    "subtitle": "시그니처 모션을 개별 재생합니다.",
+    "M01": "인트로",
+    "M05": "카드 포일",
+    "M08": "럭키 가챠",
+    "M09": "인증 쉐이크",
+    "M10": "헌터 플립",
+    "M11": "하이프 다이얼",
+    "M14": "스와이프",
+    "M16": "상세 패럴랙스",
+    "M17": "품절 XP",
+    "M18": "티켓 찢기",
+    "M19": "고무 도장",
+    "M20": "리워드"
+  },
+  "common": {
+    "back": "뒤로",
+    "continue": "계속",
+    "cancel": "취소",
+    "save": "저장",
+    "loading": "불러오는 중…",
+    "comingSoon": "Step 2에서 구현 예정",
+    "level": "레벨"
+  }
+}

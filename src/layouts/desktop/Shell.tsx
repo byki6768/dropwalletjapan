@@ -1,0 +1,24 @@
+"use client";
+
+import type { ReactNode } from "react";
+
+/**
+ * Desktop shell: fixed left sidebar + content.
+ * Stacks on narrow viewports so phone-width never squeezes text.
+ */
+export function DesktopShell({
+  sidebar,
+  children,
+}: {
+  sidebar?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mx-auto flex min-h-full w-full max-w-[1160px] min-w-0 flex-col gap-4 px-4 py-4 lg:flex-row lg:gap-6 lg:px-6 lg:py-6">
+      <aside className="w-full shrink-0 rounded-2xl bg-white p-4 shadow-[0_10px_28px_rgba(15,23,42,0.06)] lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:w-56">
+        {sidebar}
+      </aside>
+      <main className="min-w-0 w-full flex-1 pb-24">{children}</main>
+    </div>
+  );
+}

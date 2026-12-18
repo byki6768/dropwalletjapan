@@ -1,0 +1,266 @@
+{
+  "app": {
+    "name": "DropWallet Japan",
+    "tagline": "東京のポップアップと限定ドロップを、リアルタイムでハント。"
+  },
+  "nav": {
+    "lobby": "ロビー",
+    "myInfo": "マイ情報",
+    "myPage": "マイページ",
+    "collectorPassport": "コレクターパスポート",
+    "badges": "バッジ",
+    "systemStatus": "システム状態",
+    "animationLab": "アニメーションラボ",
+    "logout": "ログアウト",
+    "language": "言語",
+    "layout": "レイアウト",
+    "resetOrder": "カード順をリセット",
+    "dropBag": "ドロップバッグ"
+  },
+  "intro": {
+    "soundOn": "サウンドオン",
+    "soundOff": "サウンドオフ",
+    "fallbackTitle": "DropWallet Japan"
+  },
+  "auth": {
+    "login": "ログイン",
+    "signup": "新規登録",
+    "guest": "ゲストとして進む",
+    "emailOrPhone": "メール / 電話ID",
+    "password": "パスワード",
+    "nickname": "ニックネーム",
+    "continueGoogle": "Googleで続行",
+    "guestNotice": "ゲストは72時間後に自動削除されます。",
+    "logoutConfirm": "DropWallet Japanからログアウトしますか？",
+    "logoutConfirmBody": "セッションをクリアします。ドロップバッグはこの端末に残ります。",
+    "returnLobby": "ロビーに戻る",
+    "memberOnlyTitle": "会員限定",
+    "memberOnlyBody": "マイ情報は会員登録後に利用できます。ゲストは開けません。",
+    "goSignup": "新規登録へ",
+    "subtitle": "メール・電話ID・Google・ゲストに対応。",
+    "signIn": "ログイン",
+    "createAccount": "アカウント作成",
+    "or": "または",
+    "togglePassword": "パスワード表示切替",
+    "errorIdentifier": "有効なメールまたは電話IDを入力してください。",
+    "errorPassword": "パスワードは6文字以上必要です。",
+    "errorNickname": "ニックネームは2文字以上必要です。",
+    "welcomeBack": "ようこそ",
+    "guestReady": "ゲストセッション準備完了（72時間）"
+  },
+  "lobby": {
+    "title": "ドロップウォレット",
+    "subtitle": "カテゴリを選ぶか、今日のラッキードロップを回してください。",
+    "resetOrder": "並び順をリセット",
+    "card01": "今日のラッキードロップ",
+    "card02": "東京ポップアップ",
+    "card03": "キャラ・アニメーコラボ",
+    "card04": "スニーカー・ストリート",
+    "card05": "コンビニ・F&B限定",
+    "card06": "ビューティー・ライフスタイル",
+    "card07": "無料展示・ウォークイン",
+    "tickerLive": "LIVE",
+    "gachaTitle": "ラッキードロップ・ガチャ",
+    "gachaSpinning": "今日のターゲットを抽選中…",
+    "gachaResult": "当選カテゴリ",
+    "gachaContinue": "ハントを始める",
+    "badgeDropHunter": "Drop Hunter"
+  },
+  "layout": {
+    "auto": "自動",
+    "portrait": "縦",
+    "landscape": "横",
+    "desktop": "デスクトップ"
+  },
+  "hunter": {
+    "title": "ハンター性向",
+    "subtitle": "カードをタップして表裏を切り替えてください。",
+    "offline": "現地ポップアップ",
+    "online": "オンライン / 代理",
+    "openRun": "早朝・行列OK",
+    "reservation": "予約・ゆったり",
+    "valueCute": "コスパ・雑貨",
+    "hypeHighEnd": "限定・ハイエンド",
+    "wards23": "東京23区中心",
+    "suburbs": "郊外エリア含む",
+    "saved": "性向を保存しました",
+    "continue": "予算ダイヤルへ",
+    "profiles": {
+      "popups": {
+        "title": "東京ポップアップ・ハンター",
+        "subtitle": "渋谷・原宿・新宿の回り方を設定します。"
+      },
+      "collabs": {
+        "title": "キャラコラボ・ハンター",
+        "subtitle": "サンリオ・ちいかわ・ジブリの集め方を選択。"
+      },
+      "sneakers": {
+        "title": "スニーカードロップ・ハンター",
+        "subtitle": "抽選行列か予約か、ペースを選んでください。"
+      },
+      "konbini": {
+        "title": "コンビニ・F&Bハンター",
+        "subtitle": "気軽な一杯か、複数店舗スイーツ巡りか。"
+      },
+      "beauty": {
+        "title": "ビューティー・ライフハンター",
+        "subtitle": "ロフト・百貨店限定の価値感を設定。"
+      },
+      "free": {
+        "title": "無料展示ハンター",
+        "subtitle": "23区と郊外のウォークインを調整。"
+      },
+      "lucky": {
+        "title": "ラッキードロップ・ハンター",
+        "subtitle": "ガチャ結果に合わせて性向をチューニング。"
+      }
+    }
+  },
+  "hype": {
+    "title": "予算・じりつエネルギー",
+    "subtitle": "ハンター予算と期間を設定します。",
+    "continue": "AIスキャン開始",
+    "slider": "ハイプエネルギー",
+    "hintLow": "¥0–¥2,000 · 無料展示・コンビニ",
+    "hintMid": "¥2,000–¥15,000 · コラボ・雑貨",
+    "hintHigh": "¥15,000+ · スニーカー・マルチ周遊",
+    "chipAi": "AIのおすすめ",
+    "chipNow": "今すぐ（LIVE）",
+    "chipWeekend": "今週末",
+    "chipTrip": "旅行日程",
+    "chipUpcoming": "近日（D-7）",
+    "chipEnding": "まもなく終了",
+    "tripStart": "旅行開始日",
+    "tripEnd": "旅行終了日",
+    "areaTitle": "東京49エリア範囲",
+    "areaAll": "すべて",
+    "areaWards": "23区",
+    "areaCities": "26市"
+  },
+  "aiLoading": {
+    "title": "東京ドロップをスキャン中",
+    "subtitle": "入場ルール・在庫・距離をマッチング…",
+    "retry": "再スキャン"
+  },
+  "swipe": {
+    "title": "ドロップマッチ",
+    "subtitle": "右スワイプでCOP、左でSKIP",
+    "skip": "SKIP",
+    "cop": "COP!",
+    "inspect": "詳細と地図",
+    "copped": "ドロップバッグに追加",
+    "deckComplete": "デッキ完了 — ロビーへ",
+    "empty": "一致するドロップがありません。別カテゴリを試してください。"
+  },
+  "dossier": {
+    "title": "ドロップ詳細",
+    "reportSoldOut": "品切れ / 整理券終了を報告（+20 XP）",
+    "letsGo": "Let's Go",
+    "tearHint": "チケットを破って訪問を記録",
+    "tearFallback": "破り完了（アクセシビリティ）",
+    "entryStrategy": "入場戦略",
+    "routeTitle": "AIポップアップ・ルート",
+    "routesReady": "候補ルートを生成しました",
+    "openMultiMaps": "Googleマップで複数経由を開く",
+    "reportToast": "+20 XP · 報告を記録",
+    "soldOutFlipped": "3件の報告 — SOLD OUTに更新",
+    "tornToast": "チケット破り · +150 XP",
+    "mode": {
+      "ai": "AIおまかせ",
+      "transit": "公共交通",
+      "walking": "徒歩",
+      "driving": "車"
+    }
+  },
+  "entry": {
+    "raffle": "事前抽選",
+    "fcfs": "先着順",
+    "numberedTicket": "整理券",
+    "booking": "事前予約",
+    "walkIn": "自由入場"
+  },
+  "stock": {
+    "live": "LIVE",
+    "upcoming": "UPCOMING",
+    "lowStock": "LOW STOCK",
+    "soldOut": "SOLD OUT"
+  },
+  "myInfo": {
+    "title": "マイ情報",
+    "passwordGate": "パスワード再確認",
+    "gateTitle": "パスワード再確認",
+    "gateBody": "金庫を開くにはパスワードを再入力してください。デモは demo。",
+    "unlock": "マイ情報を開く",
+    "passwordMismatch": "パスワードが一致しません。",
+    "tabProfile": "個人・抽選プロフィール",
+    "tabHistory": "ブランド・店舗ヒストリー",
+    "tabCalendar": "ドロップ・抽選カレンダー",
+    "personalNotes": "個人メモ",
+    "shoeSize": "靴サイズ",
+    "apparelSize": "アパレルサイズ",
+    "raffleNotes": "日本抽選メモ",
+    "vaultSaved": "金庫をローカル保存しました",
+    "historyEmpty": "まだ探索履歴がありません。",
+    "alarmD1": "1日前",
+    "alarmH1": "1時間前",
+    "alarmM10": "10分前"
+  },
+  "myPage": {
+    "title": "マイページ",
+    "registration": "登録情報",
+    "loginId": "ログインID",
+    "changePassword": "パスワード変更",
+    "nickname": "ニックネーム",
+    "saveNickname": "ニックネームを保存",
+    "nicknameSaved": "ニックネームを更新しました",
+    "unmaskId": "IDを表示",
+    "maskId": "IDを隠す",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "パスワード確認",
+    "updatePassword": "パスワード更新",
+    "passwordInvalid": "パスワードは一致し6文字以上必要です。",
+    "passwordUpdated": "パスワードを更新しました（ローカル）"
+  },
+  "passport": {
+    "title": "コレクターパスポート",
+    "empty": "まだチケットがありません。ドロップをCOPして破ってください。"
+  },
+  "badges": {
+    "title": "バッジ",
+    "deckCurator": "Deck Curator",
+    "secretScout": "Secret Scout",
+    "dropHunter": "Drop Hunter",
+    "tokyoCollector": "Tokyo Collector"
+  },
+  "system": {
+    "title": "システム状態",
+    "freshness": "クロール鮮度",
+    "http304": "HTTP 304 節約",
+    "soldOutDetect": "品切れ検知"
+  },
+  "lab": {
+    "title": "アニメーションラボ",
+    "subtitle": "シグネチャモーションを個別に再生します。",
+    "M01": "イントロ",
+    "M05": "カード・フォイル",
+    "M08": "ラッキガチャ",
+    "M09": "認証シェイク",
+    "M10": "ハンターフリップ",
+    "M11": "ハイプダイヤル",
+    "M14": "スワイプ",
+    "M16": "パノラマ詳細",
+    "M17": "品切れXP",
+    "M18": "チケット破り",
+    "M19": "ゴム印",
+    "M20": "リワード"
+  },
+  "common": {
+    "back": "戻る",
+    "continue": "続ける",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "loading": "読み込み中…",
+    "comingSoon": "準備中 — Step 2 で実装予定",
+    "level": "レベル"
+  }
+}

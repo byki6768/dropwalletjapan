@@ -1,0 +1,266 @@
+{
+  "app": {
+    "name": "DropWallet Japan",
+    "tagline": "Hunt Tokyo pop-ups and limited drops in real time."
+  },
+  "nav": {
+    "lobby": "Lobby",
+    "myInfo": "My Info",
+    "myPage": "My Page",
+    "collectorPassport": "Collector Passport",
+    "badges": "Badges",
+    "systemStatus": "System Status",
+    "animationLab": "Animation Lab",
+    "logout": "Log out",
+    "language": "Language",
+    "layout": "Layout",
+    "resetOrder": "Reset card order",
+    "dropBag": "Drop Bag"
+  },
+  "intro": {
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "fallbackTitle": "DropWallet Japan"
+  },
+  "auth": {
+    "login": "Log in",
+    "signup": "Sign up",
+    "guest": "Continue as Guest",
+    "emailOrPhone": "Email / Phone ID",
+    "password": "Password",
+    "nickname": "Nickname",
+    "continueGoogle": "Continue with Google",
+    "guestNotice": "Guest accounts auto-delete after 72 hours.",
+    "logoutConfirm": "Log out of DropWallet Japan?",
+    "logoutConfirmBody": "Your session will be cleared. Drop Bag stays on this device until you return.",
+    "returnLobby": "Return to Lobby",
+    "memberOnlyTitle": "Members only",
+    "memberOnlyBody": "My Info is available after sign-up. Guests cannot open the vault.",
+    "goSignup": "Sign up",
+    "subtitle": "Email, phone ID, Google, or guest access.",
+    "signIn": "Sign In",
+    "createAccount": "Create account",
+    "or": "or",
+    "togglePassword": "Show or hide password",
+    "errorIdentifier": "Enter a valid email or phone ID.",
+    "errorPassword": "Password must be at least 6 characters.",
+    "errorNickname": "Enter a nickname (2+ characters).",
+    "welcomeBack": "Welcome back",
+    "guestReady": "Guest session ready (72h)"
+  },
+  "lobby": {
+    "title": "Drop Wallet",
+    "subtitle": "Pick a category or spin Today's Lucky Drop.",
+    "resetOrder": "Reset order",
+    "card01": "Today's Lucky Drop",
+    "card02": "Tokyo Pop-up Stores",
+    "card03": "Character & Anime Collabs",
+    "card04": "Sneakers & Streetwear",
+    "card05": "Konbini & F&B Exclusives",
+    "card06": "Beauty & Lifestyle Limited",
+    "card07": "Free Exhibitions & Walk-ins",
+    "tickerLive": "LIVE",
+    "gachaTitle": "Lucky Drop Gacha",
+    "gachaSpinning": "Drawing today's target…",
+    "gachaResult": "Matched category",
+    "gachaContinue": "Start hunting",
+    "badgeDropHunter": "Drop Hunter"
+  },
+  "layout": {
+    "auto": "Auto",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "desktop": "Desktop"
+  },
+  "hunter": {
+    "title": "Hunter traits",
+    "subtitle": "Tap each card to flip your hunting preferences.",
+    "offline": "Offline pop-ups",
+    "online": "Online / Proxy",
+    "openRun": "Open-run / Queue OK",
+    "reservation": "Reservation / Relaxed",
+    "valueCute": "Value / Cute goods",
+    "hypeHighEnd": "Hype / High-end",
+    "wards23": "Tokyo 23 wards",
+    "suburbs": "26 cities / suburbs",
+    "saved": "Traits saved",
+    "continue": "Budget dial",
+    "profiles": {
+      "popups": {
+        "title": "Tokyo pop-up hunter",
+        "subtitle": "Flip how you chase Shibuya / Harajuku / Shinjuku stores."
+      },
+      "collabs": {
+        "title": "Character collab hunter",
+        "subtitle": "Sanrio, Chiikawa, Ghibli — set your collect style."
+      },
+      "sneakers": {
+        "title": "Sneaker drop hunter",
+        "subtitle": "Raffle lines vs relaxed booking — pick your pace."
+      },
+      "konbini": {
+        "title": "Konbini & F&B hunter",
+        "subtitle": "Quick treats or multi-store dessert runs."
+      },
+      "beauty": {
+        "title": "Beauty & lifestyle hunter",
+        "subtitle": "Loft and department limiteds — value or premium."
+      },
+      "free": {
+        "title": "Walk-in exhibition hunter",
+        "subtitle": "Free spots across wards and suburbs."
+      },
+      "lucky": {
+        "title": "Lucky drop hunter",
+        "subtitle": "Gacha matched a category — tune your traits."
+      }
+    }
+  },
+  "hype": {
+    "title": "Budget & hype energy",
+    "subtitle": "Set your hunting budget and timeframe.",
+    "continue": "Start AI scan",
+    "slider": "Hype energy",
+    "hintLow": "¥0–¥2,000 · walk-ins & konbini treats",
+    "hintMid": "¥2,000–¥15,000 · collabs & lifestyle goods",
+    "hintHigh": "¥15,000+ · sneakers & multi-spot open-runs",
+    "chipAi": "AI's Pick",
+    "chipNow": "Right Now (Live)",
+    "chipWeekend": "This Weekend",
+    "chipTrip": "Trip Dates",
+    "chipUpcoming": "Upcoming (D-7)",
+    "chipEnding": "Ending Soon",
+    "tripStart": "Trip start",
+    "tripEnd": "Trip end",
+    "areaTitle": "Tokyo 49-area scope",
+    "areaAll": "All",
+    "areaWards": "23 Wards",
+    "areaCities": "26 Cities"
+  },
+  "aiLoading": {
+    "title": "Scanning Tokyo drops",
+    "subtitle": "Matching entry rules, stock, and distance…",
+    "retry": "Retry scan"
+  },
+  "swipe": {
+    "title": "Drop match",
+    "subtitle": "Swipe right to COP, left to SKIP",
+    "skip": "SKIP",
+    "cop": "COP!",
+    "inspect": "Inspect & Map",
+    "copped": "Added to Drop Bag",
+    "deckComplete": "Deck complete — back to lobby",
+    "empty": "No drops matched. Try another category."
+  },
+  "dossier": {
+    "title": "Drop dossier",
+    "reportSoldOut": "Report Sold Out / Ticket Ended (+20 XP)",
+    "letsGo": "Let's Go",
+    "tearHint": "Tear the ticket to record your visit",
+    "tearFallback": "Complete tear (accessibility)",
+    "entryStrategy": "Entry strategy",
+    "routeTitle": "AI pop-up route planner",
+    "routesReady": "Route candidates ready",
+    "openMultiMaps": "Open multi-stop Google Maps",
+    "reportToast": "+20 XP · report recorded",
+    "soldOutFlipped": "3 reports — marked SOLD OUT",
+    "tornToast": "Ticket torn · +150 XP",
+    "mode": {
+      "ai": "AI Choice",
+      "transit": "Transit",
+      "walking": "Walking",
+      "driving": "Driving"
+    }
+  },
+  "entry": {
+    "raffle": "Raffle",
+    "fcfs": "FCFS",
+    "numberedTicket": "Numbered Ticket",
+    "booking": "Booking",
+    "walkIn": "Walk-in"
+  },
+  "stock": {
+    "live": "LIVE",
+    "upcoming": "UPCOMING",
+    "lowStock": "LOW STOCK",
+    "soldOut": "SOLD OUT"
+  },
+  "myInfo": {
+    "title": "My Info",
+    "passwordGate": "Re-confirm password",
+    "gateTitle": "Password re-confirmation",
+    "gateBody": "Enter your password again to open the secure vault. Demo: type demo.",
+    "unlock": "Unlock My Info",
+    "passwordMismatch": "Password does not match.",
+    "tabProfile": "Personal & raffle profile",
+    "tabHistory": "Brand & store history",
+    "tabCalendar": "Drop & raffle calendar",
+    "personalNotes": "Personal notes",
+    "shoeSize": "Shoe size",
+    "apparelSize": "Apparel size",
+    "raffleNotes": "JP raffle entry notes",
+    "vaultSaved": "Vault saved locally",
+    "historyEmpty": "No exploration history yet.",
+    "alarmD1": "1 day before",
+    "alarmH1": "1 hour before",
+    "alarmM10": "10 min before"
+  },
+  "myPage": {
+    "title": "My Page",
+    "registration": "Registration",
+    "loginId": "Login ID",
+    "changePassword": "Change password",
+    "nickname": "Nickname",
+    "saveNickname": "Save nickname",
+    "nicknameSaved": "Nickname updated",
+    "unmaskId": "Show full ID",
+    "maskId": "Mask ID",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "updatePassword": "Update password",
+    "passwordInvalid": "Passwords must match (6+ chars).",
+    "passwordUpdated": "Password updated (local mock)"
+  },
+  "passport": {
+    "title": "Collector Passport",
+    "empty": "No tickets yet. COP a drop and tear it."
+  },
+  "badges": {
+    "title": "Badges",
+    "deckCurator": "Deck Curator",
+    "secretScout": "Secret Scout",
+    "dropHunter": "Drop Hunter",
+    "tokyoCollector": "Tokyo Collector"
+  },
+  "system": {
+    "title": "System Status",
+    "freshness": "Crawl freshness",
+    "http304": "HTTP 304 savings",
+    "soldOutDetect": "Sold-out detections"
+  },
+  "lab": {
+    "title": "Animation Lab",
+    "subtitle": "Replay signature motions one by one.",
+    "M01": "Intro kinetic",
+    "M05": "Card foil sheen",
+    "M08": "Lucky gacha",
+    "M09": "Auth shake",
+    "M10": "Hunter flip",
+    "M11": "Hype dial wave",
+    "M14": "Swipe deck",
+    "M16": "Parallax dossier",
+    "M17": "Sold-out XP float",
+    "M18": "Tear ticket",
+    "M19": "Rubber stamp",
+    "M20": "Reward confetti"
+  },
+  "common": {
+    "back": "Back",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading…",
+    "comingSoon": "Coming in Step 2",
+    "level": "Level"
+  }
+}
