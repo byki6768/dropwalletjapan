@@ -214,6 +214,9 @@ CREATE POLICY owner_delete_user_drop_passports ON public.user_drop_passports
   FOR DELETE USING (auth.uid() = user_id);
 
 GRANT SELECT ON public.drops TO anon, authenticated;
-GRANT SELECT, INSERT, DELETE ON public.drop_user_reports TO authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_drop_passports TO authenticated;
-GRANT EXECUTE ON FUNCTION public.get_drops_within_radius(TEXT, TEXT, BOOLEAN, DOUBLE PRECISION) TO anon, authenticated;
+GRANT ALL ON TABLE public.drops TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.drop_user_reports TO authenticated, service_role;
+GRANT ALL ON TABLE public.drop_user_reports TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_drop_passports TO authenticated, service_role;
+GRANT ALL ON TABLE public.user_drop_passports TO service_role;
+GRANT EXECUTE ON FUNCTION public.get_drops_within_radius(TEXT, TEXT, BOOLEAN, DOUBLE PRECISION) TO anon, authenticated, service_role;

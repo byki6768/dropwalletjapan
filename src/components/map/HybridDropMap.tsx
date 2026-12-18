@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
-import { googleMapsDirectionsUrl } from "@/lib/maps/googleMapsUrl";
+import { googleMapsPlaceUrl } from "@/lib/maps/googleMapsUrl";
 
 export interface MapPin {
   id: string;
@@ -26,7 +26,7 @@ type MapViewProps = {
 };
 
 /**
- * Zero-cost hybrid map: OSM via Leaflet (client-only) + Google Maps URL directions.
+ * Zero-cost hybrid map: OSM via Leaflet (client-only) + Google Maps place URL.
  * Dynamic import avoids Next.js SSR "window is not defined" crashes.
  */
 export function HybridDropMap({
@@ -76,14 +76,14 @@ export function HybridDropMap({
           <p className="text-sm font-semibold text-primary-ink">{selected.label}</p>
           <a
             className="mt-2 inline-flex min-h-11 items-center rounded-full bg-pop-coral px-4 text-sm font-semibold text-white"
-            href={googleMapsDirectionsUrl({
+            href={googleMapsPlaceUrl({
               lat: selected.lat,
               lng: selected.lng,
-              travelmode: "transit",
+              label: selected.label,
             })}
             target="_blank"
             rel="noreferrer"
-            data-testid="google-maps-directions"
+            data-testid="google-maps-place"
           >
             Open in Google Maps
           </a>

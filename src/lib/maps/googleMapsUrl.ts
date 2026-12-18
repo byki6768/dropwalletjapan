@@ -1,3 +1,15 @@
+/** Open Google Maps centered on a place (no turn-by-turn from current location). */
+export function googleMapsPlaceUrl(input: {
+  lat: number;
+  lng: number;
+  label?: string;
+}) {
+  const query = input.label?.trim()
+    ? `${input.label} @${input.lat},${input.lng}`
+    : `${input.lat},${input.lng}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
 export function googleMapsDirectionsUrl(input: {
   lat: number;
   lng: number;

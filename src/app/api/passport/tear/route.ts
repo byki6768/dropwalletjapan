@@ -49,18 +49,30 @@ export async function POST(request: Request) {
     );
 
   try {
+    let passportSaved = false;
     if (isUuid) {
-      await client.from("user_drop_passports").upsert(
-        {
-          user_id: userId,
-          drop_id: dropId,
-          torn_at: new Date().toISOString(),
-          stamp_label: stampLabel,
-          xp_awarded: xp,
-          checklist,
-        },
-        { onConflict: "user_id,drop_id" },
-      );
+      const { error: passportError } = await client
+        .from("user_drop_passports")
+        .upsert(
+          {
+            user_id: userId,
+            drop_id: dropId,
+            torn_at: new Date().toISOString(),
+            stamp_label: stampLabel,
+            xp_awarded: xp,
+            checklist,
+          },
+          { onConflict: "user_id,drop_id" },
+        );
+      if (passportError) {
+        return NextResponse.json({
+          ok: true,
+          mode: "local-fallback",
+          message: passportError.message,
+          passportSaved: false,
+        });
+      }
+      passportSaved = true;
     }
 
     const { data, error } = await client.rpc("award_user_xp", {
@@ -74,6 +86,7 @@ export async function POST(request: Request) {
         ok: true,
         mode: "local-fallback",
         message: error.message,
+        passportSaved,
       });
     }
 
@@ -81,7 +94,7 @@ export async function POST(request: Request) {
       ok: true,
       mode: "live",
       award: data?.[0] ?? data,
-      passportSaved: isUuid,
+      passportSaved,
     });
   } catch (error) {
     return NextResponse.json({
