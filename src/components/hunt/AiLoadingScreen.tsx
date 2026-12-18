@@ -13,6 +13,7 @@ export function AiLoadingScreen() {
   const hypeEnergy = useAppStore((s) => s.hypeEnergy);
   const timeframe = useAppStore((s) => s.timeframe);
   const areaScope = useAppStore((s) => s.areaScope);
+  const prefectureCode = useAppStore((s) => s.prefectureCode);
   const tokyoAreaCode = useAppStore((s) => s.tokyoAreaCode);
   const setDeckDrops = useAppStore((s) => s.setDeckDrops);
   const setScreen = useAppStore((s) => s.setScreen);
@@ -43,6 +44,7 @@ export function AiLoadingScreen() {
           body: JSON.stringify({
             category,
             areaCode: tokyoAreaCode,
+            prefectureCode,
             hype: hypeEnergy,
             lang: "ja",
           }),
@@ -83,6 +85,7 @@ export function AiLoadingScreen() {
     hypeEnergy,
     timeframe,
     areaScope,
+    prefectureCode,
     tokyoAreaCode,
     retryToken,
     setDeckDrops,

@@ -1,12 +1,14 @@
 import { MOCK_DROPS, type MockDrop } from "@/lib/drops/mockDrops";
 import { dropRowToMockDrop, type DropRow } from "@/lib/drops/types";
 import { toHubAreaCode } from "@/lib/areas/normalizeAreaCode";
+import type { PrefectureCode } from "@/lib/areas/prefectures";
 import { getSupabaseAnonServerClient } from "@/lib/supabase/server";
 import type { WalletCardId } from "@/lib/lobby/walletCards";
 
 export type QuestMatchInput = {
   category: Exclude<WalletCardId, "lucky_drop"> | null;
   areaCode: string | null;
+  prefectureCode?: PrefectureCode | null;
   hype: number;
   lang: "ja" | "en" | "ko";
 };
@@ -21,6 +23,13 @@ export function checklistForLang(lang: "ja" | "en" | "ko") {
   return ["発売時間を確認", "入場方式を確認", "10km圏のルートを組む"];
 }
 
+const PREF_AREA_HINTS: Record<PrefectureCode, string[]> = {
+  TOKYO: ["-ku", "shibuya", "shinjuku", "minato", "musashino", "mitaka"],
+  KANAGAWA: ["yokohama", "kawasaki", "kamakura", "fujisawa", "sagamihara"],
+  CHIBA: ["chiba", "funabashi", "urayasu", "kashiwa", "matsudo"],
+  SAITAMA: ["saitama", "kawaguchi", "kawagoe", "tokorozawa", "koshigaya"],
+};
+
 function filterMock(input: QuestMatchInput): MockDrop[] {
   let drops = [...MOCK_DROPS];
   if (input.category) {
@@ -29,13 +38,22 @@ function filterMock(input: QuestMatchInput): MockDrop[] {
   if (input.areaCode) {
     const hub = toHubAreaCode(input.areaCode)?.toLowerCase() ?? "";
     const short = input.areaCode.toLowerCase();
-    drops = drops.filter(
-      (d) =>
-        d.areaCode.toLowerCase().includes(short) ||
-        d.areaCode.toLowerCase() === hub.replace("-ku", "").replace("-shi", ""),
-    );
+    drops = drops.filter((d) => {
+      const code = d.areaCode.toLowerCase();
+      return (
+        code === short ||
+        code === hub ||
+        code.includes(short.replace(/-ku|-shi/g, "")) ||
+        hub.includes(code)
+      );
+    });
+  } else if (input.prefectureCode) {
+    const hints = PREF_AREA_HINTS[input.prefectureCode];
+    drops = drops.filter((d) => {
+      const code = d.areaCode.toLowerCase();
+      return hints.some((h) => code.includes(h.toLowerCase()));
+    });
   }
-  // Higher hype → prefer live / low_stock first
   drops.sort((a, b) => {
     const rank = (s: MockDrop["stockStatus"]) =>
       s === "live" ? 0 : s === "low_stock" ? 1 : s === "upcoming" ? 2 : 3;
@@ -44,28 +62,42 @@ function filterMock(input: QuestMatchInput): MockDrop[] {
   return drops.slice(0, 12);
 }
 
+async function areaCodesForPrefecture(
+  client: NonNullable<ReturnType<typeof getSupabaseAnonServerClient>>,
+  pref: PrefectureCode,
+): Promise<string[]> {
+  const { data } = await client
+    .from("tokyo_areas")
+    .select("code")
+    .eq("prefecture_code", pref)
+    .eq("picker_visible", true);
+  return (data ?? []).map((r) => r.code as string);
+}
+
 export async function matchDropsLocally(
   input: QuestMatchInput,
 ): Promise<{ drops: MockDrop[]; mode: "live" | "mock" }> {
   const client = getSupabaseAnonServerClient();
-  const hubArea = toHubAreaCode(input.areaCode) ?? "Shibuya-ku";
+  const hubArea = toHubAreaCode(input.areaCode);
+  const pref = input.prefectureCode ?? "TOKYO";
 
   if (client) {
     try {
-      const { data, error } = await client.rpc("get_drops_within_radius", {
-        p_area_code: hubArea,
-        p_category_key: input.category,
-        p_include_sold_out: false,
-        p_radius_meters: 10000,
-      });
-      if (!error && Array.isArray(data) && data.length > 0) {
-        return {
-          drops: (data as DropRow[]).map(dropRowToMockDrop).slice(0, 12),
-          mode: "live",
-        };
+      if (hubArea) {
+        const { data, error } = await client.rpc("get_drops_within_radius", {
+          p_area_code: hubArea,
+          p_category_key: input.category,
+          p_include_sold_out: false,
+          p_radius_meters: 10000,
+        });
+        if (!error && Array.isArray(data) && data.length > 0) {
+          return {
+            drops: (data as DropRow[]).map(dropRowToMockDrop).slice(0, 12),
+            mode: "live",
+          };
+        }
       }
 
-      // Fallback: plain table read when RPC empty (e.g. no geo yet)
       let query = client
         .from("drops")
         .select("*")
@@ -73,6 +105,16 @@ export async function matchDropsLocally(
         .order("release_at", { ascending: true })
         .limit(12);
       if (input.category) query = query.eq("category_key", input.category);
+
+      if (hubArea) {
+        query = query.eq("tokyo_area_code", hubArea);
+      } else {
+        const codes = await areaCodesForPrefecture(client, pref);
+        if (codes.length) {
+          query = query.in("tokyo_area_code", codes);
+        }
+      }
+
       const { data: rows } = await query;
       if (rows?.length) {
         return {

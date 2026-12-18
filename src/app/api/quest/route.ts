@@ -21,6 +21,10 @@ const schema = z.object({
     .nullable()
     .optional(),
   areaCode: z.string().nullable().optional(),
+  prefectureCode: z
+    .enum(["TOKYO", "KANAGAWA", "CHIBA", "SAITAMA"])
+    .nullable()
+    .optional(),
   hype: z.number().min(0).max(100).default(55),
   lang: z.enum(["ja", "en", "ko"]).default("ja"),
 });
@@ -49,6 +53,7 @@ export async function POST(request: Request) {
   const input = {
     category: parsed.data.category ?? null,
     areaCode: parsed.data.areaCode ?? null,
+    prefectureCode: parsed.data.prefectureCode ?? "TOKYO",
     hype: parsed.data.hype,
     lang: parsed.data.lang,
   };

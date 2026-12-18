@@ -132,13 +132,18 @@
     "chipEnding": "마감 임박",
     "tripStart": "여행 시작일",
     "tripEnd": "여행 종료일",
-    "areaTitle": "도쿄 49개 지역 범위",
+    "areaTitle": "헌팅 지역 (도쿄 + 주변 3현)",
     "areaAll": "전체",
     "areaWards": "23구",
-    "areaCities": "26시"
+    "areaCities": "26시",
+    "areaHint": "시를 고르면 10km 반경. 미선택 시 현 전체.",
+    "prefTokyo": "도쿄도",
+    "prefKanagawa": "가나가와현",
+    "prefChiba": "치바현",
+    "prefSaitama": "사이타마현"
   },
   "aiLoading": {
-    "title": "도쿄 드롭 스캔 중",
+    "title": "간토 드롭 스캔 중",
     "subtitle": "입장 규칙·재고·거리를 매칭하는 중…",
     "retry": "다시 스캔"
   },

@@ -7,6 +7,7 @@ import {
   sanitizeCardOrder,
   type WalletCardId,
 } from "@/lib/lobby/walletCards";
+import type { PrefectureCode } from "@/lib/areas/prefectures";
 import {
   clearPersistedSession,
   isAuthenticated,
@@ -132,6 +133,7 @@ export interface AppState {
   hypeEnergy: number;
   timeframe: TimeframeChip;
   areaScope: AreaScope;
+  prefectureCode: PrefectureCode;
   tokyoAreaCode: string | null;
   tripStart: string | null;
   tripEnd: string | null;
@@ -165,6 +167,7 @@ export interface AppState {
   setHypeEnergy: (value: number) => void;
   setTimeframe: (chip: TimeframeChip) => void;
   setAreaScope: (scope: AreaScope) => void;
+  setPrefectureCode: (code: PrefectureCode) => void;
   setTokyoAreaCode: (code: string | null) => void;
   setTripRange: (start: string | null, end: string | null) => void;
   setDeckDrops: (drops: MockDrop[]) => void;
@@ -233,6 +236,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   hypeEnergy: 40,
   timeframe: "ai",
   areaScope: "all",
+  prefectureCode: "TOKYO",
   tokyoAreaCode: null,
   tripStart: null,
   tripEnd: null,
@@ -340,6 +344,12 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   setTimeframe: (chip) => set({ timeframe: chip }),
   setAreaScope: (scope) => set({ areaScope: scope }),
+  setPrefectureCode: (code) =>
+    set({
+      prefectureCode: code,
+      tokyoAreaCode: null,
+      areaScope: code === "TOKYO" ? get().areaScope : "all",
+    }),
   setTokyoAreaCode: (code) => set({ tokyoAreaCode: code }),
   setTripRange: (start, end) => set({ tripStart: start, tripEnd: end }),
   setDeckDrops: (drops) => set({ deckDrops: drops }),

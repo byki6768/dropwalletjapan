@@ -132,13 +132,18 @@
     "chipEnding": "Ending Soon",
     "tripStart": "Trip start",
     "tripEnd": "Trip end",
-    "areaTitle": "Tokyo 49-area scope",
+    "areaTitle": "Hunt area (Tokyo + nearby prefs)",
     "areaAll": "All",
     "areaWards": "23 Wards",
-    "areaCities": "26 Cities"
+    "areaCities": "26 Cities",
+    "areaHint": "Pick a city for a 10km radius, or leave open for the whole pref.",
+    "prefTokyo": "Tokyo",
+    "prefKanagawa": "Kanagawa",
+    "prefChiba": "Chiba",
+    "prefSaitama": "Saitama"
   },
   "aiLoading": {
-    "title": "Scanning Tokyo drops",
+    "title": "Scanning Kanto drops",
     "subtitle": "Matching entry rules, stock, and distance…",
     "retry": "Retry scan"
   },

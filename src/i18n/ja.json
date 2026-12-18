@@ -132,13 +132,18 @@
     "chipEnding": "まもなく終了",
     "tripStart": "旅行開始日",
     "tripEnd": "旅行終了日",
-    "areaTitle": "東京49エリア範囲",
+    "areaTitle": "ハントエリア（東京＋近隣3県）",
     "areaAll": "すべて",
     "areaWards": "23区",
-    "areaCities": "26市"
+    "areaCities": "26市",
+    "areaHint": "市区を選ぶと10km圏。未選択なら県内全体。",
+    "prefTokyo": "東京都",
+    "prefKanagawa": "神奈川県",
+    "prefChiba": "千葉県",
+    "prefSaitama": "埼玉県"
   },
   "aiLoading": {
-    "title": "東京ドロップをスキャン中",
+    "title": "関東ドロップをスキャン中",
     "subtitle": "入場ルール・在庫・距離をマッチング…",
     "retry": "再スキャン"
   },

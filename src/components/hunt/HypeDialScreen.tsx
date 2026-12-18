@@ -1,8 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/hooks/useI18n";
+import {
+  DROP_PREFECTURES,
+  type LiveAreaRow,
+  type PrefectureCode,
+} from "@/lib/areas/prefectures";
 import { filterTokyoAreas } from "@/lib/areas/tokyoAreas";
 import { microFeedback } from "@/lib/motion/presets";
 import { useAppStore, type TimeframeChip } from "@/store/useAppStore";
@@ -16,6 +21,18 @@ const CHIPS: TimeframeChip[] = [
   "ending",
 ];
 
+function prefLabel(code: PrefectureCode, t: (key: string) => string) {
+  const key =
+    code === "TOKYO"
+      ? "hype.prefTokyo"
+      : code === "KANAGAWA"
+        ? "hype.prefKanagawa"
+        : code === "CHIBA"
+          ? "hype.prefChiba"
+          : "hype.prefSaitama";
+  return t(key);
+}
+
 export function HypeDialScreen() {
   const { t, lang } = useI18n();
   const hypeEnergy = useAppStore((s) => s.hypeEnergy);
@@ -24,12 +41,40 @@ export function HypeDialScreen() {
   const setTimeframe = useAppStore((s) => s.setTimeframe);
   const areaScope = useAppStore((s) => s.areaScope);
   const setAreaScope = useAppStore((s) => s.setAreaScope);
+  const prefectureCode = useAppStore((s) => s.prefectureCode);
+  const setPrefectureCode = useAppStore((s) => s.setPrefectureCode);
   const tokyoAreaCode = useAppStore((s) => s.tokyoAreaCode);
   const setTokyoAreaCode = useAppStore((s) => s.setTokyoAreaCode);
   const tripStart = useAppStore((s) => s.tripStart);
   const tripEnd = useAppStore((s) => s.tripEnd);
   const setTripRange = useAppStore((s) => s.setTripRange);
   const setScreen = useAppStore((s) => s.setScreen);
+
+  const [liveAreas, setLiveAreas] = useState<LiveAreaRow[] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const scopeParam =
+      prefectureCode === "TOKYO" && areaScope !== "all"
+        ? `&scope=${areaScope}`
+        : "";
+    void fetch(`/api/areas?prefecture=${prefectureCode}${scopeParam}`)
+      .then((res) => res.json())
+      .then((json: { ok?: boolean; areas?: LiveAreaRow[] }) => {
+        if (cancelled) return;
+        if (json.ok && Array.isArray(json.areas) && json.areas.length > 0) {
+          setLiveAreas(json.areas);
+        } else {
+          setLiveAreas(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLiveAreas(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [prefectureCode, areaScope]);
 
   const tint =
     hypeEnergy < 40
@@ -46,11 +91,29 @@ export function HypeDialScreen() {
         ? "M28 38 Q40 42 52 38"
         : "M28 36 Q40 48 52 36";
 
-  const areas = filterTokyoAreas(areaScope);
+  const fallbackAreas = filterTokyoAreas(areaScope).map((a) => ({
+    code: a.code,
+    prefectureCode: "TOKYO" as const,
+    areaType: a.kind,
+    nameJa: a.nameJa,
+    nameEn: a.nameEn,
+    nameKo: a.nameKo,
+  }));
+  const areas =
+    liveAreas && liveAreas.length > 0
+      ? liveAreas
+      : prefectureCode === "TOKYO"
+        ? fallbackAreas
+        : [];
+
   const areaLabel = (code: string) => {
     const area = areas.find((a) => a.code === code);
     if (!area) return code;
-    return lang === "ja" ? area.nameJa : lang === "ko" ? area.nameKo : area.nameEn;
+    return lang === "ja"
+      ? area.nameJa
+      : lang === "ko"
+        ? area.nameKo
+        : area.nameEn;
   };
 
   return (
@@ -196,31 +259,57 @@ export function HypeDialScreen() {
       ) : null}
 
       <div className="rounded-2xl bg-white/85 p-3" data-testid="area-picker">
-        <p className="text-sm font-semibold text-primary-ink">{t("hype.areaTitle")}</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {(["all", "wards", "cities"] as const).map((scope) => (
-            <button
-              key={scope}
-              type="button"
-              className={`min-h-11 rounded-full px-3 text-xs font-semibold ${
-                areaScope === scope
-                  ? "bg-pop-coral text-white"
-                  : "bg-canvas text-primary-ink"
-              }`}
-              data-testid={`area-scope-${scope}`}
-              onClick={() => {
-                setAreaScope(scope);
-                setTokyoAreaCode(null);
-              }}
-            >
-              {scope === "all"
-                ? t("hype.areaAll")
-                : scope === "wards"
-                  ? t("hype.areaWards")
-                  : t("hype.areaCities")}
-            </button>
-          ))}
+        <p className="text-sm font-semibold text-primary-ink">
+          {t("hype.areaTitle")}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2" data-testid="pref-picker">
+          {DROP_PREFECTURES.map((code) => {
+            const active = prefectureCode === code;
+            return (
+              <button
+                key={code}
+                type="button"
+                className={`min-h-11 rounded-full px-3 text-xs font-semibold ${
+                  active
+                    ? "bg-primary-ink text-white"
+                    : "bg-canvas text-primary-ink"
+                }`}
+                data-testid={`pref-${code.toLowerCase()}`}
+                onClick={() => setPrefectureCode(code)}
+              >
+                {prefLabel(code, t)}
+              </button>
+            );
+          })}
         </div>
+
+        {prefectureCode === "TOKYO" ? (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {(["all", "wards", "cities"] as const).map((scope) => (
+              <button
+                key={scope}
+                type="button"
+                className={`min-h-11 rounded-full px-3 text-xs font-semibold ${
+                  areaScope === scope
+                    ? "bg-pop-coral text-white"
+                    : "bg-canvas text-primary-ink"
+                }`}
+                data-testid={`area-scope-${scope}`}
+                onClick={() => {
+                  setAreaScope(scope);
+                  setTokyoAreaCode(null);
+                }}
+              >
+                {scope === "all"
+                  ? t("hype.areaAll")
+                  : scope === "wards"
+                    ? t("hype.areaWards")
+                    : t("hype.areaCities")}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         <div className="mt-3 flex max-h-36 flex-wrap gap-2 overflow-y-auto">
           {areas.map((area) => {
             const active = tokyoAreaCode === area.code;
@@ -233,9 +322,8 @@ export function HypeDialScreen() {
                     ? "bg-primary-ink text-white"
                     : "border border-black/10 bg-white text-primary-ink"
                 }`}
-                onClick={() =>
-                  setTokyoAreaCode(active ? null : area.code)
-                }
+                data-testid={`area-${area.code}`}
+                onClick={() => setTokyoAreaCode(active ? null : area.code)}
               >
                 {lang === "ja"
                   ? area.nameJa
@@ -250,7 +338,9 @@ export function HypeDialScreen() {
           <p className="mt-2 text-xs text-muted-ink">
             10km · {areaLabel(tokyoAreaCode)}
           </p>
-        ) : null}
+        ) : (
+          <p className="mt-2 text-xs text-muted-ink">{t("hype.areaHint")}</p>
+        )}
       </div>
 
       <button

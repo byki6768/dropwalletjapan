@@ -24,12 +24,13 @@ export async function rankDropsWithGemini(
   }));
 
   const prompt = [
-    "You rank Tokyo limited-edition drops / pop-ups for a street hunter.",
+    "You rank Kanto (Tokyo + Kanagawa/Chiba/Saitama) limited-edition drops for a street hunter.",
     "Never invent new drops. Only reorder the provided IDs.",
     'Return strict JSON: {"rankedIds":["..."],"checklist":["step1","step2","step3"]}',
     `Language for checklist: ${input.lang}`,
     `Hype 0-100: ${input.hype}`,
     `Category: ${input.category ?? "any"}`,
+    `Prefecture: ${input.prefectureCode ?? "TOKYO"}`,
     `Area: ${input.areaCode ?? "any"}`,
     `Catalog: ${JSON.stringify(catalog)}`,
   ].join("\n");
